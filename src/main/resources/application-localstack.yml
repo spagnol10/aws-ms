@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:dlqdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+      credentials:
+        access-key: test
+        secret-key: test
+      sqs:
+        endpoint: http://localhost:4566
+
+queue:
+  dlq-name: T0XN_wellynton_dlq
+
+logging:
+  level:
+    com.wellynton: DEBUG
+    io.awspring.cloud: INFO
